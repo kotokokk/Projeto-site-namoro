@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101014">
   <title>Nosso cantinho ❤️</title>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <header class="topbar">
@@ -24,9 +24,54 @@
       <div class="feed" id="feed"></div>
     </section>
 
-    <section class="page" id="reelsPage">
-      <div class="section-heading"><p class="eyebrow">NOSSOS VÍDEOS</p><h1>Reels <span>♥</span></h1><p>Pequenos momentos que merecem ser revistos.</p></div>
-      <div class="reels-list" id="reels"></div>
+    <section class="page music-page" id="musicPage">
+      <div class="music-shell">
+        <div class="music-heading">
+          <p class="eyebrow">A TRILHA SONORA DE NÓS DOIS</p>
+          <h1>Nossas músicas <span>♫</span></h1>
+          <p>Canções que fazem a gente lembrar um do outro.</p>
+        </div>
+
+        <div class="music-layout">
+          <div class="music-player-stage">
+            <div class="music-player-card" id="musicPlayer">
+              <div class="music-device-top">
+                <span class="device-brand">NOSSO PLAYER</span>
+                <span class="device-status"><i></i> LOVE MODE</span>
+              </div>
+              <div class="music-screen">
+                <div class="screen-topline"><span>NOW PLAYING</span><span>♡ 01</span></div>
+                <div class="music-art-stage">
+                  <div class="vinyl-disc"><div class="vinyl-label">♡</div></div>
+                  <div class="music-album-cover" id="musicCover"><span>♫</span><small>ONLY US</small></div>
+                </div>
+                <div class="music-track-info">
+                  <div><strong id="musicTitle">A nossa trilha começa aqui</strong><span id="musicArtist">Escolha as músicas de vocês</span></div>
+                  <span class="music-heart">♡</span>
+                </div>
+                <input class="music-seek" id="musicSeek" type="range" min="0" max="100" value="0" aria-label="Progresso da música" disabled>
+                <div class="music-times"><span id="musicCurrentTime">0:00</span><span id="musicDuration">0:00</span></div>
+                <div class="music-controls">
+                  <button class="music-control-button" id="musicPrevious" type="button" aria-label="Música anterior" disabled>◀|</button>
+                  <button class="music-play-button" id="musicPlay" type="button" aria-label="Reproduzir" disabled><span>▶</span></button>
+                  <button class="music-control-button" id="musicNext" type="button" aria-label="Próxima música" disabled>|▶</button>
+                </div>
+              </div>
+              <div class="music-device-bottom"><span>♡</span><span class="device-wheel"><i></i></span><span>♫</span></div>
+              <audio id="musicAudio" preload="none"></audio>
+            </div>
+            <div class="music-stage-caption">NOSSO CANTINHO • NOSSA MÚSICA</div>
+          </div>
+
+          <div class="music-playlist-panel">
+            <div class="playlist-heading">
+              <div><p class="eyebrow">FEITA POR NÓS</p><h2>Nossa playlist</h2></div>
+              <span class="playlist-count" id="musicCount">0 faixas</span>
+            </div>
+            <div class="music-list" id="musicList"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="page letter-page" id="letterPage">
@@ -64,7 +109,7 @@
 
   <nav class="bottom-nav" aria-label="Navegação principal">
     <button class="nav-item active" data-page="feedPage" aria-label="Início"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><small>Início</small></button>
-    <button class="nav-item" data-page="reelsPage" aria-label="Reels"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4zM3.5 8h17M8 3l4 5m4-5 4 5"/></svg><small>Reels</small></button>
+    <button class="nav-item" data-page="musicPage" aria-label="Músicas"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><small>Músicas</small></button>
     <button class="nav-item" data-page="letterPage" aria-label="Carta"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"/></svg><small>Carta</small></button>
     <button class="nav-item" data-page="profilePage" aria-label="Nós"><span class="nav-avatar">♡</span><small>Nós</small></button>
   </nav>
@@ -77,6 +122,6 @@
   </div>
 
   <div class="toast" id="toast">Essa surpresa é só sua. ❤️</div>
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>
