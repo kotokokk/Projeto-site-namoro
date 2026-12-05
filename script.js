@@ -5,6 +5,23 @@
   3. Os vídeos do REELS também aparecem no feed automaticamente.
 */
 
+// Remove o cache e o service worker deixados pela versão PWA anterior.
+if ("serviceWorker" in navigator && "caches" in window) {
+  Promise.all([navigator.serviceWorker.getRegistrations(), caches.keys()])
+    .then(([registrations, cacheNames]) => {
+      if (!cacheNames.includes("nosso-cantinho-v2")) return;
+      const oldWorkers = registrations.filter(registration => {
+        const workers = [registration.active, registration.waiting, registration.installing];
+        return workers.some(worker => worker?.scriptURL.endsWith("/service-worker.js"));
+      });
+      return Promise.all([
+        ...oldWorkers.map(registration => registration.unregister()),
+        caches.delete("nosso-cantinho-v2")
+      ]);
+    })
+    .catch(() => {});
+}
+
 const START_DATE = "2026-04-11"; // Altere se a data de início do namoro for outra.
 const COUPLE_PHOTO = ""; // Exemplo: "assets/foto-de-voces.jpg"
 

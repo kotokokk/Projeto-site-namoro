@@ -142,7 +142,7 @@ main { max-width: 470px; padding-bottom: calc(92px + env(safe-area-inset-bottom)
 .post-actions { padding: 10px 12px 5px; }
 .post-caption { padding: 0 12px 14px; }
 .bottom-nav { left: 10px; right: 10px; bottom: max(9px, env(safe-area-inset-bottom)); max-width: 450px; margin: auto; height: 62px; padding: 6px 8px; justify-content: space-around; gap: 0; border: 1px solid rgba(255,255,255,.15); border-radius: 24px; background: rgba(42,40,46,.68); -webkit-backdrop-filter: blur(24px) saturate(165%); backdrop-filter: blur(24px) saturate(165%); box-shadow: 0 8px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); }
-.nav-item { flex: 1; max-width: none; color: rgba(255,255,255,.76); gap: 1px; padding: 3px 0; }
+.nav-item { flex: 1; height: 100%; max-width: none; color: rgba(255,255,255,.76); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 0; }
 .nav-item svg { display: block; width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nav-item:first-child svg { fill: currentColor; stroke-width: 1.1; }
 .nav-item small { font-size: 9px; font-weight: 500; }
@@ -151,13 +151,18 @@ main { max-width: 470px; padding-bottom: calc(92px + env(safe-area-inset-bottom)
 .nav-avatar { width: 25px; height: 25px; display: grid; place-items: center; border: 1.8px solid currentColor; border-radius: 50%; font-size: 16px; line-height: 1; }
 .nav-item.active .nav-avatar { outline: 1px solid var(--pink); outline-offset: 2px; color: var(--pink-light); }
 .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+/* Cápsula translúcida centralizada, no celular e no computador. */
+.bottom-nav { left: 50%; right: auto; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(92vw, 540px); max-width: 540px; height: 76px; margin: 0; padding: 8px 16px; border: 1px solid rgba(255,255,255,.22); border-radius: 40px; background: rgba(20,20,24,.30); -webkit-backdrop-filter: blur(34px) saturate(190%); backdrop-filter: blur(34px) saturate(190%); box-shadow: 0 10px 38px rgba(0,0,0,.42), inset 0 1px 1px rgba(255,255,255,.20), inset 0 -1px 1px rgba(255,255,255,.06); }
+.nav-item.active { background: rgba(255,255,255,.16); border-radius: 32px; }
+.nav-item:focus:not(:focus-visible) { outline: none; }
+.nav-item:focus-visible { outline: 2px solid var(--pink-light); outline-offset: -2px; border-radius: 9px; }
 @media (min-width: 700px) {
   .topbar { max-width: 470px; margin: auto; }
   main { padding-top: 0; }
   .stories-wrap,.feed-heading { padding-left: 14px; padding-right: 14px; }
   .post { border: 0; border-radius: 0; overflow: visible; }
   .post-media { max-height: none; }
-  .bottom-nav { left: 0; right: 0; bottom: 16px; }
+  .bottom-nav { left: 50%; right: auto; bottom: 22px; transform: translateX(-50%); width: min(92vw, 600px); max-width: 600px; height: 82px; padding: 9px 22px; border: 1px solid rgba(255,255,255,.22); border-radius: 44px; background: rgba(20,20,24,.30); -webkit-backdrop-filter: blur(34px) saturate(190%); backdrop-filter: blur(34px) saturate(190%); box-shadow: 0 10px 38px rgba(0,0,0,.42), inset 0 1px 1px rgba(255,255,255,.20), inset 0 -1px 1px rgba(255,255,255,.06); }
   .letter-page,.profile-page { padding-top: 32px; }
 }
 @media (max-width: 360px) {
