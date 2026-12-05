@@ -72,20 +72,6 @@ const POSTS = [
   // ,{ type: "video", media: "assets/video-1.mp4", date: "Nosso vídeo", caption: "Eu amo viver isso com você. ❤️" }
 ];
 
-const MUSIC_TRACKS = [
-  { title: "golden hour", artist: "JVKE", src: "assets/musicas/golden hour_spotdown.org.mp3", cover: "https://pbs.twimg.com/media/FXrhP1DUYAA4DQV.jpg" },
-  { title: "Os Anjos Cantam", artist: "Jorge & Mateus", src: "assets/musicas/Os Anjos Cantam_spotdown.org.mp3", cover: "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/9ee32724242445.563319ce9cdc2.jpg" },
-  { title: "Die For You", artist: "Joji", src: "assets/musicas/Die For You_spotdown.org.mp3", cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02cdd1a8a427b3f81f4f4f4f7d" },
-  { title: "Aliança", artist: "Tribalistas", src: "assets/musicas/Aliança_spotdown.org.mp3", cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e1fda94a0865012f0bdf349b" },
-  { title: "Eternamente", artist: "Gal Costa", src: "assets/musicas/Eternamente_spotdown.org.mp3", cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e23d92dee8de17a0680bb278" },
-  { title: "Carinhoso", artist: "Marisa Monte, Paulinho da Viola", src: "assets/musicas/Carinhoso_spotdown.org.mp3", cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e5f9d12436a969f0d35a2bf3" },
-  { title: "Totalmente Seu", artist: "Marisa Monte", src: "assets/musicas/Totalmente Seu_spotdown.org.mp3", cover: "https://static.wixstatic.com/media/138537_0a30aaa5d8c24d308353d7160aba068d~mv2.jpg/v1/fill/w_2000%2Ch_2000%2Cal_c%2Cq_90%2Cenc_avif%2Cquality_auto/138537_0a30aaa5d8c24d308353d7160aba068d~mv2.jpg" },
-  { title: "Dois Rios", artist: "Skank", src: "assets/musicas/Dois Rios_spotdown.org.mp3", cover: "https://cdn.awsli.com.br/800x800/769/769081/produto/34547456/1deb622831.jpg" },
-  { title: "Só Nós Dois", artist: "Tim Bernardes", src: "assets/musicas/Só Nós Dois_spotdown.org.mp3", cover: "https://i.scdn.co/image/ab67616d0000b2734c13c0ccec794b20803e7f69" },
-  { title: "Alinhamento Milenar", artist: "Jão", src: "assets/musicas/Alinhamento Milenar_spotdown.org.mp3", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ab/0f/f6/ab0ff604-6b3f-490c-faaf-5ad97324ef41/23UMGIM90082.rgb.jpg/1200x1200bf-60.jpg" },
-  { title: "Por Você", artist: "Jão", src: "assets/musicas/Por Você_spotdown.org.mp3", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9c/07/a7/9c07a740-a651-f8be-40d3-afee76974367/26UMGIM97503.rgb.jpg/1200x1200bf-60.jpg" }
-];
-
 const FEED_BATCH_SIZE = 6;
 let feedOrder = [];
 let feedOrderIndex = 0;
@@ -174,100 +160,6 @@ function renderFeed() {
   loadMoreFeedPosts();
 }
 
-function formatMusicTime(seconds) {
-  if (!Number.isFinite(seconds)) return "0:00";
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = Math.floor(seconds % 60).toString().padStart(2, "0");
-  return `${minutes}:${remainingSeconds}`;
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
-}
-
-function renderMusic() {
-  const list = document.getElementById("musicList");
-  const count = document.getElementById("musicCount");
-  const audio = document.getElementById("musicAudio");
-  const player = document.getElementById("musicPlayer");
-  const playButton = document.getElementById("musicPlay");
-  const previousButton = document.getElementById("musicPrevious");
-  const nextButton = document.getElementById("musicNext");
-  const seek = document.getElementById("musicSeek");
-  let currentTrackIndex = 0;
-
-  count.textContent = `${MUSIC_TRACKS.length} ${MUSIC_TRACKS.length === 1 ? "faixa" : "faixas"}`;
-  if (!MUSIC_TRACKS.length) {
-    list.innerHTML = '<div class="music-empty"><span class="music-empty-icon">♫</span><strong>A playlist de vocês começa aqui</strong><p>Quando você escolher as músicas, elas vão aparecer aqui para tocar e relembrar momentos especiais.</p></div>';
-    return;
-  }
-
-  list.innerHTML = `<div class="music-track-list">${MUSIC_TRACKS.map((track, index) => `
-    <button class="music-track-row" type="button" data-track-index="${index}">
-      <span class="track-number">${String(index + 1).padStart(2, "0")}</span>
-      <span class="track-thumb" ${track.cover ? `style="background-image:url('${escapeHTML(track.cover)}')"` : ""}>♫</span>
-      <span class="track-copy"><strong>${escapeHTML(track.title)}</strong><small>${escapeHTML(track.artist)}</small></span>
-      <span class="track-row-play">▶</span>
-    </button>`).join("")}</div>`;
-
-  function updatePlaybackState() {
-    const isPlaying = !audio.paused;
-    playButton.innerHTML = isPlaying ? "<span>Ⅱ</span>" : "<span>▶</span>";
-    playButton.setAttribute("aria-label", isPlaying ? "Pausar" : "Reproduzir");
-    player.classList.toggle("is-playing", isPlaying);
-  }
-
-  function selectTrack(index, autoplay = false) {
-    currentTrackIndex = (index + MUSIC_TRACKS.length) % MUSIC_TRACKS.length;
-    const track = MUSIC_TRACKS[currentTrackIndex];
-    document.getElementById("musicTitle").textContent = track.title;
-    document.getElementById("musicArtist").textContent = track.artist;
-    const cover = document.getElementById("musicCover");
-    cover.style.backgroundImage = track.cover ? `url("${track.cover}")` : "";
-    cover.classList.toggle("has-cover", Boolean(track.cover));
-    audio.src = track.src;
-    audio.load();
-    seek.value = 0;
-    document.getElementById("musicCurrentTime").textContent = "0:00";
-    document.getElementById("musicDuration").textContent = "0:00";
-    list.querySelectorAll(".music-track-row").forEach((row, rowIndex) => {
-      row.classList.toggle("active", rowIndex === currentTrackIndex);
-    });
-    if (autoplay) audio.play().then(updatePlaybackState).catch(() => showToast("Não foi possível reproduzir esse arquivo de áudio."));
-    else updatePlaybackState();
-  }
-
-  playButton.disabled = false;
-  previousButton.disabled = false;
-  nextButton.disabled = false;
-  list.querySelectorAll(".music-track-row").forEach(row => {
-    row.addEventListener("click", () => selectTrack(Number(row.dataset.trackIndex), true));
-  });
-  playButton.addEventListener("click", () => {
-    if (audio.paused) audio.play().then(updatePlaybackState).catch(() => showToast("Não foi possível reproduzir esse arquivo de áudio."));
-    else audio.pause();
-  });
-  audio.addEventListener("play", updatePlaybackState);
-  audio.addEventListener("pause", updatePlaybackState);
-  audio.addEventListener("ended", () => selectTrack(currentTrackIndex + 1, true));
-  audio.addEventListener("timeupdate", () => {
-    document.getElementById("musicCurrentTime").textContent = formatMusicTime(audio.currentTime);
-    if (Number.isFinite(audio.duration) && audio.duration > 0) seek.value = String((audio.currentTime / audio.duration) * 100);
-  });
-  audio.addEventListener("loadedmetadata", () => {
-    document.getElementById("musicDuration").textContent = formatMusicTime(audio.duration);
-  });
-  seek.disabled = false;
-  seek.addEventListener("input", () => {
-    if (Number.isFinite(audio.duration) && audio.duration > 0) audio.currentTime = audio.duration * Number(seek.value) / 100;
-  });
-  previousButton.addEventListener("click", () => selectTrack(currentTrackIndex - 1, true));
-  nextButton.addEventListener("click", () => selectTrack(currentTrackIndex + 1, true));
-  selectTrack(0);
-}
-
 function openStory(index) {
   const story = STORIES[index];
   document.getElementById("storyImage").src = story.image;
@@ -327,5 +219,4 @@ document.getElementById("addButton").addEventListener("click", () => showToast("
 document.getElementById("letterText").textContent = LETTER;
 renderStories();
 renderFeed();
-renderMusic();
 updateRelationship();

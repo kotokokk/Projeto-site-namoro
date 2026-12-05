@@ -39,26 +39,20 @@
                 <span class="device-brand">NOSSO PLAYER</span>
                 <span class="device-status"><i></i> LOVE MODE</span>
               </div>
-              <div class="music-screen">
-                <div class="screen-topline"><span>NOW PLAYING</span><span>♡ 01</span></div>
-                <div class="music-art-stage">
-                  <div class="vinyl-disc"><div class="vinyl-label">♡</div></div>
-                  <div class="music-album-cover" id="musicCover"><span>♫</span><small>ONLY US</small></div>
-                </div>
-                <div class="music-track-info">
-                  <div><strong id="musicTitle">A nossa trilha começa aqui</strong><span id="musicArtist">Escolha as músicas de vocês</span></div>
-                  <span class="music-heart">♡</span>
-                </div>
-                <input class="music-seek" id="musicSeek" type="range" min="0" max="100" value="0" aria-label="Progresso da música" disabled>
-                <div class="music-times"><span id="musicCurrentTime">0:00</span><span id="musicDuration">0:00</span></div>
-                <div class="music-controls">
-                  <button class="music-control-button" id="musicPrevious" type="button" aria-label="Música anterior" disabled>◀|</button>
-                  <button class="music-play-button" id="musicPlay" type="button" aria-label="Reproduzir" disabled><span>▶</span></button>
-                  <button class="music-control-button" id="musicNext" type="button" aria-label="Próxima música" disabled>|▶</button>
-                </div>
+              <div class="spotify-screen">
+                <iframe
+                  class="spotify-embed"
+                  title="Playlist Nosso cantinho no Spotify"
+                  src="https://open.spotify.com/embed/playlist/5E3K37qHd2JngqQ4f1iiGT?utm_source=generator&amp;theme=0"
+                  width="100%"
+                  height="352"
+                  frameborder="0"
+                  allowfullscreen
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy">
+                </iframe>
               </div>
               <div class="music-device-bottom"><span>♡</span><span class="device-wheel"><i></i></span><span>♫</span></div>
-              <audio id="musicAudio" preload="none"></audio>
             </div>
             <div class="music-stage-caption">NOSSO CANTINHO • NOSSA MÚSICA</div>
           </div>
@@ -66,9 +60,14 @@
           <div class="music-playlist-panel">
             <div class="playlist-heading">
               <div><p class="eyebrow">FEITA POR NÓS</p><h2>Nossa playlist</h2></div>
-              <span class="playlist-count" id="musicCount">0 faixas</span>
+              <span class="playlist-count">11 faixas</span>
             </div>
-            <div class="music-list" id="musicList"></div>
+            <div class="playlist-note">
+              <span class="playlist-note-icon">♫</span>
+              <strong>Uma trilha sonora só nossa</strong>
+              <p>Escolha uma música no player para ouvir e passear pela playlist de vocês.</p>
+              <a class="spotify-open-link" href="https://open.spotify.com/playlist/5E3K37qHd2JngqQ4f1iiGT" target="_blank" rel="noopener noreferrer">Abrir no Spotify <span>↗</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -122,6 +121,6 @@
   </div>
 
   <div class="toast" id="toast">Essa surpresa é só sua. ❤️</div>
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
