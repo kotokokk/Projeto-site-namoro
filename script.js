@@ -97,10 +97,6 @@ function startNextFeedCycle() {
 
 const LETTER = `Meu amor,
 
-Escreva aqui a sua carta. Conte o que sente, relembre momentos especiais e diga tudo aquilo que às vezes não cabe em uma conversa.
-
-Você pode escrever quantos parágrafos quiser. Esta página é um espaço só de vocês dois.
-
 Eu te amo! ❤️`;
 
 function showToast(message) {
